@@ -46,6 +46,7 @@ or looking at the source code of this module and recoding one.
 -}
 type alias Event =
     { mouseEvent : Mouse.Event
+    , deltaX : Float
     , deltaY : Float
     , deltaMode : DeltaMode
     }
@@ -123,8 +124,9 @@ non provided properties (like `deltaX`, `deltaZ`).
 -}
 eventDecoder : Decoder Event
 eventDecoder =
-    Decode.map3 Event
+    Decode.map4 Event
         Mouse.eventDecoder
+        (Decode.field "deltaX" Decode.float)
         (Decode.field "deltaY" Decode.float)
         (Decode.field "deltaMode" deltaModeDecoder)
 
